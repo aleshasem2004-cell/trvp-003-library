@@ -1,0 +1,12 @@
+{
+  "name": "pereplet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Кабинет библиотекаря. ТРВП-003",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
