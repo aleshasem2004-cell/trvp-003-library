@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#89354a">
+  <title>Переплёт · Кабинет библиотекаря</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap navigation">
+      <a class="brand" href="#readers"><img src="/logo.svg" width="40" height="40" alt="">Переплёт</a>
+      <nav aria-label="Разделы библиотеки">
+        <a href="#readers"><span data-icon="people"></span>Читатели</a>
+        <a href="#books"><span data-icon="library"></span>Книжный фонд</a>
+      </nav>
+      <div class="today"><span data-icon="calendar"></span><time></time></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Выдача книг</h1>
+        <div id="stats"></div>
+      </div>
+      <img src="/books.svg" width="285" height="110" alt="">
+    </div>
+    <div id="connection" role="alert" hidden></div>
+    <section id="desk" hidden>
+      <aside class="panel">
+        <div class="reader-tools">
+          <div class="line">
+            <h2>Читатели</h2>
+            <button type="button" class="tinted small" data-do="new-reader">
+              <span data-icon="plus"></span>Добавить
+            </button>
+          </div>
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="reader-search" type="search" aria-label="Поиск читателя" placeholder="Поиск по ФИО или ID">
+          </label>
+        </div>
+        <div id="readers" aria-label="Список читателей"></div>
+      </aside>
+      <article id="details" tabindex="-1" class="panel"></article>
+    </section>
+    <section class="panel" id="catalog" hidden>
+      <div class="catalog-tools">
+        <label class="search">
+          <span data-icon="search"></span>
+          <input id="book-search" aria-label="Поиск книги" type="search" placeholder="Название, автор или ID">
+        </label>
+        <label class="check"><input id="available" type="checkbox">Только в наличии</label>
+        <button type="button" class="primary" data-do="new-book">
+          <span data-icon="plus"></span>Добавить книгу
+        </button>
+      </div>
+      <div id="books"></div>
+    </section>
+    <noscript>Для работы приложения включите JavaScript в браузере.</noscript>
+  </main>
+  <dialog aria-labelledby="modal-heading">
+    <form id="form" autocomplete="off">
+      <div class="line">
+        <h2 id="modal-heading"></h2>
+        <button class="icon" type="button" data-do="cancel" aria-label="Закрыть"><span data-icon="close"></span></button>
+      </div>
+      <div id="fields"></div>
+      <div role="alert" id="warning" hidden></div>
+      <div class="actions">
+        <button class="outline" type="button" data-do="cancel">Отмена</button>
+        <button type="submit" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
